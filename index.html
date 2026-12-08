@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FRANCESCO RIZZI – Portfolio</title>
 
   <style>
@@ -41,27 +42,14 @@
       pointer-events: none;
     }
 
-    /* HEADER & CONTENT über Video */
     header, .portfolio, footer {
       position: relative;
       z-index: 2;
     }
 
-    header {
-      padding: 4rem 1rem 2rem;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 3rem;
-      font-weight: 700;
-    }
-
-    header h2 {
-      margin: 0.5rem 0 0;
-      font-size: 1.5rem;
-      font-weight: 400;
-    }
+    header { padding: 4rem 1rem 2rem; }
+    header h1 { margin: 0; font-size: 3rem; font-weight: 700; }
+    header h2 { margin: 0.5rem 0 0; font-size: 1.5rem; font-weight: 400; }
 
     .portfolio {
       display: flex;
@@ -81,21 +69,10 @@
       transition: transform 0.2s;
     }
 
-    .card:hover {
-      transform: translateY(-5px);
-    }
+    .card:hover { transform: translateY(-5px); }
 
-    .card h3 {
-      margin: 0.5rem 0 0.3rem;
-      font-weight: 600;
-      font-size: 1.3rem;
-    }
-
-    .card p {
-      margin: 0.2rem 0 0.5rem;
-      font-size: 0.95rem;
-      white-space: pre-line;
-    }
+    .card h3 { margin: 0.5rem 0 0.3rem; font-weight: 600; font-size: 1.3rem; }
+    .card p { margin: 0.2rem 0 0.5rem; font-size: 0.95rem; white-space: pre-line; }
 
     iframe {
       width: 100%;
@@ -104,41 +81,47 @@
       border-radius: 10px;
     }
 
-    .card a {
-      color: #FFFFFF;
-      text-decoration: underline;
-      font-weight: 500;
+    /* ▶ Thumbnail, lädt das Video erst beim Klick */
+    .yt {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 10px;
+      background-color: #111;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
     }
 
-    footer {
-      margin-top: 4rem;
-      padding: 2rem 1rem;
+    .yt::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 72px;
+      height: 72px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgba(0,0,0,0.55)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E")
+        center/60% no-repeat;
+      border: 2px solid #fff;
+      transition: background-color 0.2s;
     }
 
-    footer a {
-      margin: 0 1rem;
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .yt:hover::after { background-color: rgba(0,0,0,0.75); }
 
-    footer a:hover {
-      text-decoration: underline;
-    }
+    .card a { color: #FFFFFF; text-decoration: underline; font-weight: 500; }
+
+    footer { margin-top: 4rem; padding: 2rem 1rem; }
+    footer a { margin: 0 1rem; color: #FFFFFF; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
 
     /* 📱 Mobile Fix */
     @media (max-width: 600px) {
-      iframe {
-        height: 220px;
-      }
-
-      #bg-video {
-        display: none;
-      }
-
-      body {
-        background: url('Background2.JPG') center/cover no-repeat;
-      }
+      iframe, .yt { height: 220px; }
+      #bg-video { display: none; }
+      body { background: url('Background2.JPG') center/cover no-repeat; }
     }
   </style>
 </head>
@@ -160,71 +143,91 @@
 
   <section class="portfolio">
 
+    <!-- ========== FERNSEHSALON (neueste zuerst) ========== -->
+    <div class="card">
+      <h3>Fernsehsalon 09.11.2026</h3>
+      <p>Datum: 09.11.2026 | Rolle: Kamera | Firma: Deutsche Kinemathek</p>
+      <div class="yt" data-id="xTl8jDBGQgE" style="background-image:url('bild14.jpeg')"></div>
+    </div>
+
+    <div class="card">
+      <h3>Fernsehsalon 24.08.2026</h3>
+      <p>Datum: 24.08.2026 | Rolle: Kamera | Firma: Deutsche Kinemathek</p>
+      <div class="yt" data-id="yheWm5p_Nxc" style="background-image:url('bild13.jpeg')"></div>
+    </div>
+
+    <div class="card">
+      <h3>Fernsehsalon 14.11.2025</h3>
+      <p>Datum: 14.11.2025 | Rolle: Kamera | Firma: Deutsche Kinemathek</p>
+      <div class="yt" data-id="5l8qiYmlUfQ" style="background-image:url('https://img.youtube.com/vi/5l8qiYmlUfQ/hqdefault.jpg')"></div>
+    </div>
+
+    <div class="card">
+      <h3>Fernsehsalon 27.01.2023</h3>
+      <p>Datum: 27.01.2023 | Rolle: Kamera | Firma: Deutsche Kinemathek</p>
+      <div class="yt" data-id="pq2RNHGObS0" style="background-image:url('https://img.youtube.com/vi/pq2RNHGObS0/hqdefault.jpg')"></div>
+    </div>
+
+    <!-- ========== DEUTSCHER ENGAGEMENT PREIS ========== -->
+    <div class="card">
+      <h3>Deutscher Engagement Preis</h3>
+      <p>Datum: 25. &amp; 26.11.2026 | Rolle: Remote-Kamera | Firma: Deutsche Stiftung für Engagement und Ehrenamt</p>
+      <div class="yt" data-id="mcR8P1-NIC0" style="background-image:url('bild12.jpeg')"></div>
+    </div>
+
+    <!-- ========== WEITERE PROJEKTE ========== -->
     <div class="card">
       <h3>People & Culture Festival 2022</h3>
       <p>Datum: 11.11.2022 | Rolle: Produktionsleitung | Firma: media.net</p>
-      <iframe src="https://www.youtube.com/embed/fztZxUTK9hE?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="fztZxUTK9hE" style="background-image:url('https://img.youtube.com/vi/fztZxUTK9hE/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
       <h3>People & Culture Festival 2025</h3>
       <p>Datum: 09.10.2025 | Rolle: Remote-Kamera | Firma: media.net</p>
-      <iframe src="https://www.youtube.com/embed/QILpF5tKpVY?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="QILpF5tKpVY" style="background-image:url('https://img.youtube.com/vi/QILpF5tKpVY/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
       <h3>People & Culture Festival 2024</h3>
       <p>Datum: 17.10.2024 | Rolle: Remote-Kamera | Firma: media.net</p>
-      <iframe src="https://www.youtube.com/embed/HFbPAsbmNXQ?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="HFbPAsbmNXQ" style="background-image:url('https://img.youtube.com/vi/HFbPAsbmNXQ/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
       <h3>Digitaler Salon</h3>
       <p>Datum: 06.05.2025 | Rolle: Tonaufnahme | Firma: Alexander von Humboldt Institut</p>
-      <iframe src="https://www.youtube.com/embed/w8Jdza6uyHg?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="w8Jdza6uyHg" style="background-image:url('https://img.youtube.com/vi/w8Jdza6uyHg/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
       <h3>Berlin Conference</h3>
       <p>Datum: 08.11.2022 | Rolle: Produktionsleitung | Firma: Stiftung Zukunft Berlin</p>
-      <iframe src="https://www.youtube.com/embed/36BpAyBW1g0?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="36BpAyBW1g0" style="background-image:url('https://img.youtube.com/vi/36BpAyBW1g0/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
       <h3>Aktion Mensch</h3>
       <p>Datum: 06.12.2022 | Rolle: Kameramann / Tontechnik | Firma: SoVD</p>
-      <iframe src="https://www.youtube.com/embed/0v97EpvP5ZI?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-    </div>
-
-    <!-- FEHLENDE VIDEOS -->
-    <div class="card">
-      <h3>Fernsehsalon 27.01.2023</h3>
-      <p>Datum: 27.01.2023 | Rolle: Kameramann | Firma: Deutsche Kinemathek</p>
-      <iframe src="https://www.youtube.com/embed/pq2RNHGObS0?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-    </div>
-
-    <div class="card">
-      <h3>Fernsehsalon 14.11.2025</h3>
-      <p>Datum: 14.11.2025 | Rolle: Kameramann | Firma: Deutsche Kinemathek</p>
-      <iframe src="https://www.youtube.com/embed/5l8qiYmlUfQ?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="0v97EpvP5ZI" style="background-image:url('https://img.youtube.com/vi/0v97EpvP5ZI/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
       <h3>Fête de la Musique</h3>
       <p>Datum: 25.07.2022 | Rolle: Bildmischung | Firma: ALEX Berlin</p>
-      <iframe src="https://www.youtube.com/embed/aEnXWOKoSL4?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="aEnXWOKoSL4" style="background-image:url('https://img.youtube.com/vi/aEnXWOKoSL4/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
       <h3>Raum für Notizen</h3>
       <p>Datum: 02.04.2022 | Rolle: Tontechnik | Firma: ALEX Berlin</p>
-      <iframe src="https://www.youtube.com/embed/GbHZtN-VFUY?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="GbHZtN-VFUY" style="background-image:url('https://img.youtube.com/vi/GbHZtN-VFUY/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
       <h3>Dichtungsring</h3>
       <p>Datum: 24.06.2021 | Rolle: Tontechnik | Firma: ALEX Berlin</p>
-      <iframe src="https://www.youtube.com/embed/mdK9k26HRyM?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="yt" data-id="mdK9k26HRyM" style="background-image:url('https://img.youtube.com/vi/mdK9k26HRyM/hqdefault.jpg')"></div>
     </div>
 
     <div class="card">
@@ -232,32 +235,32 @@
       <p>Rolle: Tonaufnahme | Regisseur: Nik Azad | Kurzspielfilm</p>
       <a href="https://www.crew-united.com/de/Francesco-Rizzi_716232.html" target="_blank">Details ansehen</a>
     </div>
-      
-<div class="card">
-  <h3>Reels</h3>
 
-  <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+    <div class="card">
+      <h3>Reels</h3>
 
-    <video controls playsinline
-           style="width:30%; min-width:220px; max-width:320px; height:auto; border-radius:10px;">
-      <source src="thumbnails/STERNI.mov" type="video/quicktime">
-      Dein Browser unterstützt dieses Videoformat nicht.
-    </video>
+      <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
 
-    <video controls playsinline
-           style="width:30%; min-width:220px; max-width:320px; height:auto; border-radius:10px;">
-      <source src="thumbnails/poster_animation.MP4" type="video/mp4">
-      Dein Browser unterstützt dieses Videoformat nicht.
-    </video>
+        <video controls playsinline preload="metadata"
+               style="width:30%; min-width:220px; max-width:320px; height:auto; border-radius:10px;">
+          <source src="thumbnails/STERNI.mov" type="video/quicktime">
+          Dein Browser unterstützt dieses Videoformat nicht.
+        </video>
 
-    <video controls playsinline
-           style="width:30%; min-width:220px; max-width:320px; height:auto; border-radius:10px;">
-      <source src="thumbnails/poster_cut.mp4" type="video/mp4">
-      Dein Browser unterstützt dieses Videoformat nicht.
-    </video>
+        <video controls playsinline preload="metadata"
+               style="width:30%; min-width:220px; max-width:320px; height:auto; border-radius:10px;">
+          <source src="thumbnails/poster_animation.MP4" type="video/mp4">
+          Dein Browser unterstützt dieses Videoformat nicht.
+        </video>
 
-  </div>
-</div>
+        <video controls playsinline preload="metadata"
+               style="width:30%; min-width:220px; max-width:320px; height:auto; border-radius:10px;">
+          <source src="thumbnails/poster_cut.mp4" type="video/mp4">
+          Dein Browser unterstützt dieses Videoformat nicht.
+        </video>
+
+      </div>
+    </div>
 
   </section>
 
@@ -266,6 +269,19 @@
     <a href="mailto:francesco-rizzi@gmx.de">Mail</a>
     <a href="https://www.linkedin.com/in/francesco-rizzi-digital" target="_blank">LinkedIn</a>
   </footer>
+
+  <script>
+    // Video erst beim Klick auf das Thumbnail laden
+    document.querySelectorAll('.yt').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + el.dataset.id + '?autoplay=1&rel=0';
+        iframe.allowFullscreen = true;
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+        el.replaceWith(iframe);
+      });
+    });
+  </script>
 
 </body>
 </html>
